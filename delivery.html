@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Delivery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="delivery-bg">
+
+<div class="nav">
+<a href="index.html" class="btn">Home</a>
+<a href="contact.html" class="btn">Contact</a>
+<a href="game.html" class="btn">Game Reservation</a>
+<a href="delivery.html" class="btn">Delivery</a>
+</div>
+
+<h1 class="delivery-title">Food Reservation</h1>
+
+<div class="reservation-box">
+
+<input type="text" id="name" placeholder="Name" required>
+<input type="text" id="contact" placeholder="Contact Number" required>
+<input type="email" id="email" placeholder="Email" required>
+
+<p>Select Food & Drinks:</p>
+
+<select id="food">
+<option value="">-- Choose Food --</option>
+
+<optgroup label="🍝 Pasta">
+<option>Carbonara</option>
+<option>Bolognese</option>
+<option>Aglio Olio (Shrimp)</option>
+<option>Pesto Pasta</option>
+<option>Lasagna</option>
+</optgroup>
+
+<optgroup label="🥤 Drinks">
+<option>Iced Coffee</option>
+<option>Milkshake</option>
+<option>Smoothies</option>
+<option>Matcha Latte</option>
+<option>Lemon Iced Tea</option>
+</optgroup>
+
+<optgroup label="🍔 Burgers & Sides">
+<option>Cheeseburger</option>
+<option>Chicken Burger</option>
+<option>Double Burger</option>
+<option>Mushroom Swiss</option>
+<option>Loaded Fries</option>
+</optgroup>
+
+<optgroup label="☕ Hot Drinks">
+<option>Espresso</option>
+<option>Cappuccino</option>
+<option>Latte</option>
+<option>Hot Chocolate</option>
+<option>Tea</option>
+</optgroup>
+
+</select>
+
+<br>
+
+<button type="button" onclick="addFood()">➕ Add</button>
+<button type="button" onclick="removeFood()">➖ Remove</button>
+
+<p><b>Your Orders:</b></p>
+<div id="orderList">None</div>
+
+<p><b>Total Price:</b></p>
+<div id="totalPrice">₱0</div>
+
+<p>Payment Method:</p>
+<select id="payment">
+<option>Cash</option>
+<option>GCash</option>
+<option>Credit Card</option>
+</select>
+
+<input type="number" id="qty" placeholder="Quantity" min="1" required>
+<input type="text" id="address" placeholder="Delivery Address" required>
+
+<input type="date" id="date" required>
+
+<p>Arrival Time:</p>
+<input type="time" id="time" required>
+
+<br><br>
+
+<button type="button" onclick="sendEmail()">Send Email</button>
+<button type="button" onclick="sendSMS()">Send SMS</button>
+
+</div>
+
+<script>
+let orders = [];
+
+// PRICE SYSTEM
+function getPrice(food){
+    if(food.includes("Coffee") || food.includes("Milkshake") || food.includes("Smoothies") || food.includes("Matcha") || food.includes("Lemon")){
+        return 100;
+    }
+    if(food.includes("Espresso") || food.includes("Cappuccino") || food.includes("Latte") || food.includes("Tea") || food.includes("Hot Chocolate")){
+        return 50;
+    }
+    if(food.includes("Burger") || food.includes("Fries")){
+        return 80;
+    }
+    if(food.includes("Pasta") || food.includes("Carbonara") || food.includes("Bolognese") || food.includes("Lasagna")){
+        return Math.floor(Math.random()*31)+120;
+    }
+    return 60;
+}
+
+function addFood(){
+    let food = document.getElementById("food").value;
+
+    if(food === ""){
+        alert("Please choose food first!");
+        return;
+    }
+
+    orders.push(food);
+    displayOrders();
+}
+
+function removeFood(){
+    if(orders.length === 0){
+        alert("No orders to remove!");
+        return;
+    }
+
+    orders.pop();
+    displayOrders();
+}
+
+function displayOrders(){
+    if(orders.length === 0){
+        document.getElementById("orderList").innerText = "None";
+        document.getElementById("totalPrice").innerText = "₱0";
+        return;
+    }
+
+    let count = {};
+    let total = 0;
+
+    for(let i = 0; i < orders.length; i++){
+        let item = orders[i];
+        count[item] = (count[item] || 0) + 1;
+        total += getPrice(item);
+    }
+
+    let output = "";
+
+    for(let item in count){
+        output += item + " (" + count[item] + "x)\n";
+    }
+
+    document.getElementById("orderList").innerText = output;
+    document.getElementById("totalPrice").innerText = "₱" + total;
+}
+
+function getDetails(){
+    let name = document.getElementById("name").value;
+    let contact = document.getElementById("contact").value;
+    let email = document.getElementById("email").value;
+    let qty = document.getElementById("qty").value;
+    let address = document.getElementById("address").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+    let payment = document.getElementById("payment").value;
+    let total = document.getElementById("totalPrice").innerText;
+
+    let count = {};
+    for(let i = 0; i < orders.length; i++){
+        let item = orders[i];
+        count[item] = (count[item] || 0) + 1;
+    }
+
+    let orderText = "";
+    for(let item in count){
+        orderText += item + " (" + count[item] + "x)\n";
+    }
+
+    return `Food Order
+
+Name: ${name}
+Contact: ${contact}
+Email: ${email}
+
+Orders:
+${orderText}
+
+Total: ${total}
+Payment: ${payment}
+
+Quantity: ${qty}
+Address: ${address}
+Date: ${date}
+Arrival Time: ${time}`;
+}
+
+function sendEmail(){
+    if(orders.length === 0){
+        alert("Add food first!");
+        return;
+    }
+
+    let body = encodeURIComponent(getDetails());
+
+    window.location.href =
+    `mailto:razeldianeromer031@gmail.com?subject=Food Order&body=${body}`;
+}
+
+function sendSMS(){
+    if(orders.length === 0){
+        alert("Add food first!");
+        return;
+    }
+
+    let body = encodeURIComponent(getDetails());
+
+    window.location.href =
+    `sms:09498607212?body=${body}`;
+}
+</script>
+
+</body>
+</html>

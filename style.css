@@ -1,0 +1,214 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    text-align: center;
+    background: #b8d8b8;
+}
+
+.logo img {
+    width: 150px;
+    margin-top: 20px;
+}
+
+.nav {
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #6aa57a;
+    padding: 12px 35px;
+    margin: 10px 15px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: underline;
+    font-size: 20px;
+}
+
+.btn:hover {
+    background: #4e7c5a;
+}
+
+.content {
+    margin-top: 40px;
+}
+
+.content h1 {
+    font-size: 42px;
+    color: #3d5f47;
+}
+
+.content p {
+    font-size: 22px;
+    width: 60%;
+    margin: auto;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 40px;
+    background: #6aa57a;
+    color: white;
+    border-radius: 30px;
+    text-decoration: underline;
+    font-size: 24px;
+}
+
+.main-btn:hover {
+    background: #4e7c5a;
+}
+
+.home-bg {
+    background: #b8d8b8;
+}
+
+
+.delivery-bg {
+    background: url("CafeBackground.png") no-repeat center center/cover;
+    min-height: 100vh;
+    color: white;
+}
+
+.delivery-title {
+    margin-top: 40px;
+    background: #6aa57a;
+    padding: 15px 60px;
+    border-radius: 40px;
+    display: inline-block;
+    font-size: 32px;
+}
+
+.reservation-box {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.reservation-box input,
+.reservation-box select,
+input[type="time"] {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+}
+
+.reservation-box button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #6aa57a;
+    color: white;
+    cursor: pointer;
+    margin: 8px;
+}
+
+.reservation-box button:hover {
+    background: #4e7c5a;
+}
+
+#orderList {
+    background: white;
+    color: black;
+    padding: 10px;
+    margin: 10px auto;
+    width: 90%;
+    border-radius: 10px;
+    text-align: left;
+}
+
+#totalPrice {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+.game-bg {
+    background: url("PC background.jpeg") no-repeat center center/cover;
+    min-height: 100vh;
+    color: white;
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+.game-form {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+}
+
+.game-form input,
+.game-form select {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+.submit-btn {
+    padding: 10px 25px;
+    border-radius: 10px;
+    border: none;
+    background: white;
+    cursor: pointer;
+}
+
+
+.contact-bg {
+    background: url("CafeBackground.png") no-repeat center center/cover;
+    min-height: 100vh;
+    color: white;
+}
+
+.contact-box {
+    background: rgba(0,0,0,0.75);
+    width: 60%;
+    margin: 100px auto;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.contact-box h1 {
+    font-size: 36px;
+}
+
+.contact-box p {
+    font-size: 20px;
+}
+
+.contact-box a {
+    color: #90ee90;
+    font-weight: bold;
+}
+
+.price-box {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    width: 400px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+    color: white;
+}
+
+.price-box input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+}

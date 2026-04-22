@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Game Reservation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="game-bg">
+
+<div class="nav">
+<a href="index.html" class="btn">Home</a>
+<a href="contact.html" class="btn">Contact</a>
+<a href="game.html" class="btn">Game Reservation</a>
+<a href="delivery.html" class="btn">Delivery</a>
+</div>
+
+<div class="game-container">
+<div class="game-form">
+
+<h2>Reservation No: <span id="resNum"></span></h2>
+
+<input type="text" id="contact" placeholder="Contact Number" required>
+
+<input type="number" id="players" placeholder="Number of Players" min="1" required>
+
+<input type="number" id="hours" placeholder="Hours to Play" min="1" required>
+
+<h3>Total Cost:</h3>
+<div id="totalCost">₱0</div>
+
+<p>Payment Method:</p>
+<select id="payment">
+<option>Cash</option>
+<option>GCash</option>
+<option>Credit Card</option>
+</select>
+
+<input type="date" id="date" required>
+
+<br><br>
+
+<button type="button" onclick="sendEmail()">Send Email</button>
+<button type="button" onclick="sendSMS()">Send SMS</button>
+
+</div>
+</div>
+
+<script>
+
+document.getElementById("resNum").innerText = Math.floor(1000 + Math.random()*9000);
+
+
+document.getElementById("players").addEventListener("input", calculateTotal);
+document.getElementById("hours").addEventListener("input", calculateTotal);
+
+function calculateTotal(){
+    let players = parseInt(document.getElementById("players").value) || 0;
+    let hours = parseInt(document.getElementById("hours").value) || 0;
+
+    let total = players * hours * 60;
+
+    document.getElementById("totalCost").innerText = "₱" + total;
+}
+
+
+function getDetails(){
+    let contact = document.getElementById("contact").value;
+    let players = document.getElementById("players").value;
+    let hours = document.getElementById("hours").value;
+    let payment = document.getElementById("payment").value;
+    let date = document.getElementById("date").value;
+    let total = document.getElementById("totalCost").innerText;
+    let resNum = document.getElementById("resNum").innerText;
+
+    return `Game Reservation
+
+Reservation No: ${resNum}
+Contact: ${contact}
+Players: ${players}
+Hours: ${hours}
+Total: ${total}
+Payment: ${payment}
+Date: ${date}`;
+}
+
+
+function sendEmail(){
+    let body = encodeURIComponent(getDetails());
+
+    window.location.href =
+    `mailto:razeldianeromer031@gmail.com?subject=Game Reservation&body=${body}`;
+}
+
+
+function sendSMS(){
+    let body = encodeURIComponent(getDetails());
+
+    window.location.href =
+    `sms:09498607212?body=${body}`;
+}
+</script>
+
+</body>
+</html>
